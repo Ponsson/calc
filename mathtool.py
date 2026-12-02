@@ -3,6 +3,7 @@ from calc import equation
 from calc import stats
 from calc import series
 from calc import integrate
+from calc import arrays
 from cli import build_parser
 
 def handle_solve(args):
@@ -111,8 +112,47 @@ def handle_integrate(args):
     print(f'Значение интегралла: {res:.4f}')
     return 0
 
+def read_array(path=None):
+    if path:
+        with open(path, encoding ="utf-8-sig") as file:
+            text = file.read()
+    else:
+        print('Введите числа', file=sys.stderr)
+        lines = []
+        while True:
+            try:
+                line = input()
+            except EOFError:
+                break
+            if not line.strip():
+                break
+            lines.append(line)
+        text = ''.join(lines)
+    text = text.replace(',', ' ')
+    words = text.split()
+    values = []
+    for word in words:
+        try:
+            value = int(word)
+        except ValueError:
+            raise ValueError(f"значение {word} не является целым числом")
+        values.append(value)
+    if len(values) < 1:
+        raise ValueError("необходимо ввести хотя бы одно число")
+    if len(values) > arrays.MAX_COUNT:
+        raise ValueError(f"Количество элементов превышает максимальное")
+    for value in values:
+        if value < arrays.MIN_VALUE or value > arrays.MAX_VALUE:
+            raise ValueError(f"значение {value} выходит за допустимый диапазон [{arrays.MIN_VALUE}, {arrays.MAX_VALUE}]")
+    return values 
 
+def write_array(path, values):
+    with open(path, 'w', encoding = 'utf-8') as file:
+        file.write("".join(str(x) for x in values)+ '\n')
 
+def handle_fill(args):
+    arrays.valid_fill(args.count, args.low, args.high)
+    array = arrays.fill(args.count, args.low, args.high, args.seed)
 
 
 def main(argv):
