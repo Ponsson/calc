@@ -129,7 +129,7 @@ def read_array(path=None):
             if not line.strip():
                 break
             lines.append(line)
-        text = ''.join(lines)
+        text = ' '.join(lines)
     text = text.replace(',', ' ')
     words = text.split()
     values = []
@@ -214,6 +214,8 @@ def main(argv):
             return handle_fill(args)
         elif args.command == 'sort':
             return handle_sort(args)
+        elif args.command == 'search':  
+            return handle_search(args)
     except (ValueError, OSError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1

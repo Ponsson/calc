@@ -914,6 +914,414 @@ stderr:
 
 
 ===========================================================
+Команда sort: быстрая, слиянием, пирамидальная 
+===========================================================
+ 
+Файлы для тестов: two.txt (7 -3), dup.txt (3 1 3 2 1), rev.txt (5 4 1),
+bad.txt (1 x 3), big.txt (1 500 3); остальные — из предыдущих тестов.
+ 
+Порядок: 74-79 — пример из задания (eg.txt) для quick/merge/heap по возрастанию и убыванию;
+80 — запись в файл; 81-82 — один элемент; 83-84 — два элемента; 85-86 — повторы;
+87-88 — одинаковые значения; 89-90 — готовый порядок; 91-92 — обратный порядок;
+93-95 — чтение с клавиатуры; 96-101 — ошибки данных и параметров.
+ 
+ 
+Тест 74
+ 
+Команда: python mathtool.py sort -m quick -i eg.txt
+ 
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+ 
+stderr:
+Время операции sort(quick): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 75
+ 
+Команда: python mathtool.py sort -m merge -i eg.txt
+ 
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+ 
+stderr:
+Время операции sort(merge): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 76
+ 
+Команда: python mathtool.py sort -m heap -i eg.txt
+ 
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+ 
+stderr:
+Время операции sort(heap): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 77
+ 
+Команда: python mathtool.py sort -m quick -i eg.txt --order desc
+ 
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+ 
+stderr:
+Время операции sort(quick): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 78
+ 
+Команда: python mathtool.py sort -m merge -i eg.txt --order desc
+ 
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+ 
+stderr:
+Время операции sort(merge): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 79
+ 
+Команда: python mathtool.py sort -m heap -i eg.txt --order desc
+ 
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+ 
+stderr:
+Время операции sort(heap): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 80
+ 
+Команда: python mathtool.py sort -m heap -i eg.txt -o eg_sorted.txt
+ 
+stdout:
+Записано элементов: 5 в файл eg_sorted.txt; Массив отсортирован.
+ 
+stderr:
+Время операции sort(heap): <время> с
+ 
+Содержимое файла eg_sorted.txt:
+-76 -5 24 43 81
+ 
+Код возврата: 0
+ 
+ 
+Тест 81
+ 
+Команда: python mathtool.py sort -m quick -i one.txt
+ 
+stdout:
+4; Массив отсортирован.
+ 
+stderr:
+Время операции sort(quick): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 82
+ 
+Команда: python mathtool.py sort -m merge -i one.txt --order desc
+ 
+stdout:
+4; Массив отсортирован.
+ 
+stderr:
+Время операции sort(merge): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 83
+ 
+Команда: python mathtool.py sort -m heap -i two.txt
+ 
+stdout:
+-3 7; Массив отсортирован.
+ 
+stderr:
+Время операции sort(heap): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 84
+ 
+Команда: python mathtool.py sort -m quick -i two.txt --order desc
+ 
+stdout:
+7 -3; Массив отсортирован.
+ 
+stderr:
+Время операции sort(quick): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 85
+ 
+Команда: python mathtool.py sort -m merge -i dup.txt
+ 
+stdout:
+1 1 2 3 3; Массив отсортирован.
+ 
+stderr:
+Время операции sort(merge): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 86
+ 
+Команда: python mathtool.py sort -m heap -i dup.txt --order desc
+ 
+stdout:
+3 3 2 1 1; Массив отсортирован.
+ 
+stderr:
+Время операции sort(heap): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 87
+ 
+Команда: python mathtool.py sort -m quick -i eq.txt
+ 
+stdout:
+2 2 2; Массив отсортирован.
+ 
+stderr:
+Время операции sort(quick): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 88
+ 
+Команда: python mathtool.py sort -m merge -i eq.txt --order desc
+ 
+stdout:
+2 2 2; Массив отсортирован.
+ 
+stderr:
+Время операции sort(merge): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 89
+ 
+Команда: python mathtool.py sort -m heap -i sorted.txt
+ 
+stdout:
+1 4 5; Массив отсортирован.
+ 
+stderr:
+Время операции sort(heap): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 90
+ 
+Команда: python mathtool.py sort -m quick -i sorted.txt --order desc
+ 
+stdout:
+5 4 1; Массив отсортирован.
+ 
+stderr:
+Время операции sort(quick): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 91
+ 
+Команда: python mathtool.py sort -m merge -i rev.txt
+ 
+stdout:
+1 4 5; Массив отсортирован.
+ 
+stderr:
+Время операции sort(merge): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 92
+ 
+Команда: python mathtool.py sort -m heap -i rev.txt --order desc
+ 
+stdout:
+5 4 1; Массив отсортирован.
+ 
+stderr:
+Время операции sort(heap): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 93
+ 
+Команда: "4 1 5" | python mathtool.py sort -m quick
+ 
+stdout:
+1 4 5; Массив отсортирован.
+ 
+stderr:
+Введите числа
+Время операции sort(quick): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 94
+ 
+Команда: "4 1 5" | python mathtool.py sort -m merge --order desc
+ 
+stdout:
+5 4 1; Массив отсортирован.
+ 
+stderr:
+Введите числа
+Время операции sort(merge): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 95
+ 
+Команда: "24, -76 81 43 -5" | python mathtool.py sort -m heap
+ 
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+ 
+stderr:
+Введите числа
+Время операции sort(heap): <время> с
+ 
+Код возврата: 0
+ 
+ 
+Тест 96
+ 
+Команда: python mathtool.py sort -m quick -i bad.txt
+ 
+stderr:
+Ошибка: значение x не является целым числом
+ 
+Код возврата: 1
+ 
+ 
+Тест 97
+ 
+Команда: python mathtool.py sort -m merge -i big.txt
+ 
+stderr:
+Ошибка: значение 500 выходит за допустимый диапазон [-100, 100]
+ 
+Код возврата: 1
+ 
+ 
+Тест 98
+ 
+Команда: python mathtool.py sort -m heap -i nosuch.txt
+ 
+stderr:
+Ошибка: [Errno 2] No such file or directory: 'nosuch.txt'
+ 
+Код возврата: 1
+ 
+ 
+Тест 99
+ 
+Команда: "" | python mathtool.py sort -m heap
+ 
+stderr:
+Введите числа
+Ошибка: необходимо ввести хотя бы одно число
+ 
+Код возврата: 1
+ 
+ 
+Тест 100
+ 
+Команда: python mathtool.py sort -m foo -i eg.txt
+ 
+stderr:
+usage: mathtool sort [-h] -m
+                     {bubble,counting,heap,insertion,merge,quick,selection}
+                     [--order {asc,desc}] [-i INPUT] [-o OUTPUT]
+mathtool sort: error: argument -m/--method: invalid choice: 'foo' (choose from 'bubble', 'counting', 'heap', 'insertion', 'merge', 'quick', 'selection')
+ 
+Код возврата: 2
+ 
+ 
+Тест 101
+ 
+Команда: python mathtool.py sort -m quick -i eg.txt --order up
+ 
+stderr:
+usage: mathtool sort [-h] -m
+                     {bubble,counting,heap,insertion,merge,quick,selection}
+                     [--order {asc,desc}] [-i INPUT] [-o OUTPUT]
+mathtool sort: error: argument --order: invalid choice: 'up' (choose from 'asc', 'desc')
+ 
+Код возврата: 2
+ 
+ 
+===========================================================
+Замеры времени сортировки 
+===========================================================
+ 
+Данные: data_1000.txt, data_3000.txt, data_10000.txt, созданы командой
+python mathtool.py fill -c (элементы) --seed 1 -o data_(элементы).txt
+Команда: python mathtool.py sort -m (метод) -i data_(элементы).txt -o out_(элементы)_(метод).txt
+Порядок — по возрастанию. Три запуска каждого метода для каждого размера, каждый раз файл читается заново.
+Время в секундах — строка «Время операции sort(метод)» из stderr; измеряется только сама функция сортировки.
+Среднее = (t1 + t2 + t3) / 3.
+ 
+| Количество | Метод | t1 | t2 | t3 | Среднее |
+| --- | --- | --- | --- | --- | --- |
+| 1000 | bubble | 0.054184 | 0.054142 | 0.034361 | 0.047562 |
+| 1000 | selection | 0.020446 | 0.021363 | 0.035673 | 0.025827 |
+| 1000 | insertion | 0.027615 | 0.022524 | 0.015264 | 0.021801 |
+| 1000 | counting | 0.000078 | 0.000111 | 0.000079 | 0.000089 |
+| 1000 | quick | 0.000978 | 0.000979 | 0.000940 | 0.000966 |
+| 1000 | merge | 0.001073 | 0.001084 | 0.001206 | 0.001121 |
+| 1000 | heap | 0.001906 | 0.002892 | 0.001854 | 0.002217 |
+| 3000 | bubble | 0.367500 | 0.403438 | 0.436096 | 0.402345 |
+| 3000 | selection | 0.222857 | 0.210575 | 0.191480 | 0.208304 |
+| 3000 | insertion | 0.148855 | 0.150116 | 0.148602 | 0.149191 |
+| 3000 | counting | 0.000213 | 0.000246 | 0.000245 | 0.000235 |
+| 3000 | quick | 0.003026 | 0.002930 | 0.002898 | 0.002951 |
+| 3000 | merge | 0.003593 | 0.003671 | 0.003666 | 0.003643 |
+| 3000 | heap | 0.006477 | 0.006454 | 0.006576 | 0.006502 |
+| 10000 | bubble | 3.743390 | 3.556037 | 3.547859 | 3.615762 |
+| 10000 | selection | 2.098212 | 2.052018 | 2.051874 | 2.067368 |
+| 10000 | insertion | 1.676869 | 1.663712 | 2.002323 | 1.780968 |
+| 10000 | counting | 0.000692 | 0.000667 | 0.000678 | 0.000679 |
+| 10000 | quick | 0.011465 | 0.011658 | 0.011586 | 0.011570 |
+| 10000 | merge | 0.013253 | 0.013280 | 0.014069 | 0.013534 |
+| 10000 | heap | 0.025641 | 0.025212 | 0.025484 | 0.025446 |
+
+
+===========================================================
 Замеры времени сортировки 
 ===========================================================
 

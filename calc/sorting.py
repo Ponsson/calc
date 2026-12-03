@@ -51,11 +51,116 @@ def counting(values, descending=False):
             values[k] = number + MIN_VALUE
             k += 1
 
+def before(a, b, descending):
+    """a должно стоять раньше b в результате (строгое сравнение)"""
+    return out_of_order(b, a, descending)
 
+def _quick_sort(values, left, right, descending):
+    """Быстрая сортировка Хоара части values[left..right] (границы включены)"""
+    while left < right:
+        pivot = values[(left + right) // 2]
+        i = left
+        j = right
+        while i <= j:
+            while before(values[i], pivot, descending):
+                i += 1
+            while before(pivot, values[j], descending):
+                j -= 1
+            if i <= j:
+                values[i], values[j] = values[j], values[i]
+                i += 1
+                j -= 1
+        if j - left < right - i:
+            _quick_sort(values, left, j, descending)
+            left = i
+        else:
+            _quick_sort(values, i, right, descending)
+            right = j
+
+def quick(values, descending=False):
+    """Быстрая сортировка: изменяет список, возвращает None"""
+    _quick_sort(values, 0, len(values) - 1, descending)
+
+def _merge(values, left, middle, right, descending):
+    """Сливает отсортированные values[left..middle] и values[middle+1..right]"""
+    result = []
+    i = left
+    j = middle + 1
+    while i <= middle and j <= right:
+        if before(values[j], values[i], descending):
+            result.append(values[j])
+            j += 1
+        else:
+            result.append(values[i])
+            i += 1
+    while i <= middle:
+        result.append(values[i])
+        i += 1
+    while j <= right:
+        result.append(values[j])
+        j += 1
+    values[left:right + 1] = result
+
+def _merge(values, left, middle, right, descending):
+    """Сливает отсортированные values[left..middle] и values[middle+1..right]"""
+    result = []
+    i = left
+    j = middle + 1
+    while i <= middle and j <= right:
+        if before(values[j], values[i], descending):
+            result.append(values[j])
+            j += 1
+        else:
+            result.append(values[i])
+            i += 1
+    while i <= middle:
+        result.append(values[i])
+        i += 1
+    while j <= right:
+        result.append(values[j])
+        j += 1
+    values[left:right + 1] = result
+
+def _merge_sort(values, left, right, descending):
+    if left >= right:
+        return
+    middle = (left + right) // 2
+    _merge_sort(values, left, middle, descending)
+    _merge_sort(values, middle + 1, right, descending)
+    _merge(values, left, middle, right, descending)
+
+def merge(values, descending=False):
+    """Сортировка слиянием: изменяет список, возвращает None"""
+    _merge_sort(values, 0, len(values) - 1, descending)
+
+def _sift(values, i, size, descending):
+    """Просеивание элемента i вниз по куче из первых size элементов"""
+    while True:
+        chosen = i
+        for c in (2 * i + 1, 2 * i + 2):
+            if c < size:
+                if before(values[chosen], values[c], descending):
+                    chosen = c
+        if chosen == i:
+            return
+        values[i], values[chosen] = values[chosen], values[i]
+        i = chosen
+
+def heap(values, descending=False):
+    """Пирамидальная сортировка: изменяет список, возвращает None"""
+    n = len(values)
+    for i in range(n // 2 - 1, -1, -1):
+        _sift(values, i, n, descending)
+    for end in range(n - 1, 0, -1):
+        values[0], values[end] = values[end], values[0]
+        _sift(values, 0, end, descending)
 
 METHODS = {
     'bubble': bubble,
     'selection': selection,
     'insertion': insertion,
-    'counting': counting
+    'counting': counting,
+    'quick': quick,    
+    'merge': merge,    
+    'heap': heap 
 }
