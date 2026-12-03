@@ -2,6 +2,7 @@ import sys
 from calc import equation
 from calc import stats
 from calc import series
+import time
 from calc import integrate
 from calc import arrays
 from calc import sorting
@@ -164,6 +165,7 @@ def handle_fill(args):
 def handle_sort(args):
     array = read_array(args.input)
     method = sorting.METHODS[args.method]
+    measure(f'sort({args.method})', method, [array, args.order == 'desc'])
     method(array, args.order == 'desc')
     if args.output:
         write_array(args.output, array)
@@ -185,6 +187,13 @@ def handle_search(args):
         return 1
     print(f'Значение {args.value} имеет элемент с индексом {index + 1}')
     return 0
+
+def measure(name, oper, parameters):
+    begin = time.perf_counter()
+    result = oper(*parameters)
+    elapsed = time.perf_counter() - begin
+    print(f'Время операции {name}: {elapsed:.6f} с', file=sys.stderr)
+    return result    
 
 def main(argv):
     parser = build_parser()
