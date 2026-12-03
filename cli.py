@@ -41,7 +41,7 @@ def build_parser():
     sort_parser.add_argument('-o', '--output', help='файл для отсортированного массива')
 
     search_parser = subparsers.add_parser('search', help='бинарный поиск', allow_abbrev=False)
-    search_parser.add_argument('-v', '--value', type=int, help='искомое значение')
+    search_parser.add_argument('-v', '--value', type=int, required=True, help='искомое значение')
     search_parser.add_argument('-i', '--input', help='файл с отсортированными числами')
 
     quick_parser = subparsers.add_parser('quick', help='быстрая сортировка Хоара', allow_abbrev=False)

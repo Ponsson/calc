@@ -150,7 +150,7 @@ def read_array(path=None):
 
 def write_array(path, values):
     with open(path, 'w', encoding = 'utf-8') as file:
-        file.write("".join(str(x) for x in values)+ '\n')
+        file.write(" ".join(str(x) for x in values)+ '\n')
 
 def handle_fill(args):
     arrays.valid_fill(args.count, args.min, args.max)
