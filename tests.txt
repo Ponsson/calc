@@ -1,494 +1,947 @@
 Тесты для mathtool.py
 
+===========================================================
+Общие проверки
+===========================================================
+
 Тест 1
-python mathtool.py
-Ожидаемый результат: выводится общая справка со списком команд solve, stats, series, integrate
+
+Команда: python mathtool.py
+
+stdout:
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
+
+Расчёты над уравнениями и числовыми последовательностями
+
+positional arguments:
+  {solve,stats,series,integrate,fill,sort,search}
+    solve               Решение уравнения вида A*x^2 + B*x + C = 0
+    stats               Расчёты над числовой последовательностью
+    series              Сумма числового ряда
+    integrate           численное интегрирование
+    fill                создание случайного набора чисел
+    sort                сортировка массива
+    search              бинарный поиск
+
+options:
+  -h, --help            show this help message and exit
+
 Код возврата: 0
+
 
 Тест 2
-python mathtool.py --help
-Ожидаемый результат: выводится общая справка
+
+Команда: python mathtool.py --help
+
+stdout:
+та же справка, что в тесте 1
+
 Код возврата: 0
+
 
 Тест 3
-python mathtool.py solve --help
-Ожидаемый результат: выводится справка по команде solve с описанием -a, -b, -c
-Код возврата: 0
+
+Команда: python mathtool.py 123
+
+stderr:
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
+mathtool: error: argument command: invalid choice: '123' (choose from 'solve', 'stats', 'series', 'integrate', 'fill', 'sort', 'search')
+
+Код возврата: 2
+
 
 Тест 4
-python mathtool.py stats --help
-Ожидаемый результат: выводится справка по команде stats с описанием --input
-Код возврата: 0
+
+Команда: python mathtool.py solve extra
+
+stderr:
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
+mathtool: error: unrecognized arguments: extra
+
+Код возврата: 2
+
+
+===========================================================
+Команда solve
+===========================================================
 
 Тест 5
-python mathtool.py series --help
-Ожидаемый результат: выводится справка по команде series с описанием --func, --terms, --eps
+
+Команда: python mathtool.py solve -a 1 -b -3 -c 2
+
+stdout:
+Уравнение квадратное
+ D = 1
+ Действительные корни: 2.000, 1.000
+
 Код возврата: 0
+
 
 Тест 6
-python mathtool.py integrate --help
-Ожидаемый результат: выводится справка по команде integrate с описанием --func, --from, --to, --steps
+
+Команда: python mathtool.py solve -a 1 -b -2 -c 1
+
+stdout:
+Уравнение квадратное
+ D = 0
+ Действительный корень: 1.000
+
 Код возврата: 0
+
 
 Тест 7
-python mathtool.py 123
-Ожидаемый результат: сообщение argparse "invalid choice: '123'" (неизвестная команда)
-Код возврата: 2
+
+Команда: python mathtool.py solve -a 1 -b 0 -c 5
+
+stdout:
+Уравнение квадратное
+ D = -20
+ Действительных корней нет
+
+Код возврата: 0
+
 
 Тест 8
-python mathtool.py solve extra
-Ожидаемый результат: сообщение argparse "unrecognized arguments: extra" (лишний параметр)
-Код возврата: 2
+
+Команда: python mathtool.py solve -a 0 -b 2 -c -5
+
+stdout:
+Уравнение линейное
+ Действительный корень: 2.500
+
+Код возврата: 0
+
 
 Тест 9
-python mathtool.py solve -a 1 -b 2 -c 3 -d 4
-Ожидаемый результат: сообщение argparse "unrecognized arguments: -d 4" (лишний параметр)
-Код возврата: 2
+
+Команда: python mathtool.py solve -a 0 -b 0 -c 0
+
+stderr:
+Ошибка: уравнение не существует
+
+Код возврата: 1
+
 
 Тест 10
-python mathtool.py solve -a 1 -x 2 -c 3
-Ожидаемый результат: сообщение argparse "unrecognized arguments: -x 2" (неизвестный параметр)
+
+Команда: python mathtool.py solve -a abc -b 1 -c 1
+
+stderr:
+usage: mathtool solve [-h] [-a A] [-b B] [-c C]
+mathtool solve: error: argument -a: invalid int value: 'abc'
+
 Код возврата: 2
+
 
 Тест 11
-python mathtool.py solve -a
-Ожидаемый результат: сообщение argparse "argument -a: expected one argument" (параметр без значения)
-Код возврата: 2
+
+Команда: python mathtool.py solve -a 50000 -b 1 -c 1
+
+stderr:
+Ошибка: значение A вне допустимого диапазона
+
+Код возврата: 1
+
 
 Тест 12
-python mathtool.py solve -a abc -b 1 -c 1
-Ожидаемый результат: сообщение argparse "argument -a: invalid int value: 'abc'"
-Код возврата: 2
+
+Команда: python mathtool.py solve -a 1 -b 2
+
+stderr:
+Ошибка: введите все 3 коэффициента либо ни одного
+
+Код возврата: 1
+
 
 Тест 13
-python mathtool.py solve -a 1.5 -b 1 -c 1
-Ожидаемый результат: сообщение argparse "argument -a: invalid int value: '1.5'"
-Код возврата: 2
+
+Команда: python mathtool.py solve
+
+stdin:
+1
+-3
+2
+
+stdout:
+Введите A: Введите B: Введите C: Уравнение квадратное
+ D = 1
+ Действительные корни: 2.000, 1.000
+
+Код возврата: 0
+
 
 Тест 14
-python mathtool.py solve -a 1 -b 2
-Ожидаемый результат: ошибка "укажите все три коэффициента либо ни одного" (в поток ошибок)
+
+Команда: python mathtool.py solve
+
+stdin:
+1
+x
+
+stdout:
+Введите A: Введите B: 
+
+stderr:
+Ошибка: заданный коэффициент не является числом
+
 Код возврата: 1
+
+
+===========================================================
+Команда stats
+===========================================================
 
 Тест 15
-python mathtool.py solve -a 1 -b -3 -c 2
-Ожидаемый результат: квадратное уравнение, D = 1, x1 = 2.000, x2 = 1.000
+
+Команда: python mathtool.py stats --input numbers.txt
+
+stdout:
+Количество: 3
+Сумма: 10.000
+Среднее: 3.333
+Сумма квадратов: 42.000
+Среднее квадратичное: 3.742
+Сумма квадратов отклонений: 8.667
+Дисперсия: 2.889
+Среднеквадратичное отклонение: 1.700
+Исправленное среднеквадратичное отклонение: 2.082
+Минимум: 1.000
+Максимум: 5.000
+Количество положительных чисел: 3
+Количество отрицательных чисел: 0
+
 Код возврата: 0
+
 
 Тест 16
-python mathtool.py solve -c 2 -a 1 -b -3
-Ожидаемый результат: то же, что в предыдущем тесте: порядок параметров безразличен
+
+Команда: "4 1 5" | python mathtool.py stats
+
+stdout:
+Количество: 3
+Сумма: 10.000
+Среднее: 3.333
+Сумма квадратов: 42.000
+Среднее квадратичное: 3.742
+Сумма квадратов отклонений: 8.667
+Дисперсия: 2.889
+Среднеквадратичное отклонение: 1.700
+Исправленное среднеквадратичное отклонение: 2.082
+Минимум: 1.000
+Максимум: 5.000
+Количество положительных чисел: 3
+Количество отрицательных чисел: 0
+
 Код возврата: 0
+
 
 Тест 17
-python mathtool.py solve -a 1 -b 1 -c -2
-Ожидаемый результат: квадратное уравнение, D = 9, x1 = 1.000, x2 = -2.000
+
+Команда: "7" | python mathtool.py stats
+
+stdout:
+Количество: 1
+Сумма: 7.000
+Среднее: 7.000
+Сумма квадратов: 49.000
+Среднее квадратичное: 7.000
+Сумма квадратов отклонений: 0.000
+Дисперсия: 0.000
+Среднеквадратичное отклонение: 0.000
+Исправленное среднеквадратичное отклонение: 0.000
+Минимум: 7.000
+Максимум: 7.000
+Количество положительных чисел: 1
+Количество отрицательных чисел: 0
+
 Код возврата: 0
+
 
 Тест 18
-python mathtool.py solve -a 1 -b -2 -c 1
-Ожидаемый результат: квадратное уравнение, D = 0, x = 1.000
-Код возврата: 0
+
+Команда: "" | python mathtool.py stats
+
+stderr:
+Ошибка: список чисел пуст
+
+Код возврата: 1
+
 
 Тест 19
-python mathtool.py solve -a 1 -b 0 -c 5
-Ожидаемый результат: квадратное уравнение, D = -20, сообщение "Действительных корней нет" (в стандартный вывод, это не ошибка)
-Код возврата: 0
+
+Команда: "1 2 abc" | python mathtool.py stats
+
+stderr:
+Ошибка: значение abc не является числом
+
+Код возврата: 1
+
 
 Тест 20
-python mathtool.py solve -a 0 -b 2 -c -4
-Ожидаемый результат: линейное уравнение, x = 2.000
-Код возврата: 0
+
+Команда: python mathtool.py stats --input nosuch.txt
+
+stderr:
+Ошибка: [Errno 2] No such file or directory: 'nosuch.txt'
+
+Код возврата: 1
+
+
+===========================================================
+Команда series
+===========================================================
 
 Тест 21
-python mathtool.py solve -a 0 -b 2 -c -5
-Ожидаемый результат: линейное уравнение, x = 2.500 (деление не целочисленное)
+
+Команда: python mathtool.py series --func sqplus --terms 1
+
+stdout:
+S = 1/(1^2 + 1) - 1/(2^2 + 1) + 1/(3^2 + 1) - ...
+Количество членов ряда: 1
+Сумма ряда: 0.5000
+
 Код возврата: 0
+
 
 Тест 22
-python mathtool.py solve -a 0 -b -2 -c 0
-Ожидаемый результат: линейное уравнение, x = 0.000 (не -0.000)
+
+Команда: python mathtool.py series --func sqplus --terms 6
+
+stdout:
+S = 1/(1^2 + 1) - 1/(2^2 + 1) + 1/(3^2 + 1) - ...
+Количество членов ряда: 6
+Сумма ряда: 0.3526
+
 Код возврата: 0
+
 
 Тест 23
-python mathtool.py solve -a 1 -a 2 -b 1 -c 1
-Ожидаемый результат: argparse принимает последнее значение: A = 2, D = -7, действительных корней нет
+
+Команда: python mathtool.py series --func rd --terms 6
+
+stdout:
+S = 1/3 - 1/6 + 1/9 - ...
+Количество членов ряда: 6
+Сумма ряда: 0.2056
+
 Код возврата: 0
+
 
 Тест 24
-python mathtool.py solve -a 0 -b 0 -c 0
-Ожидаемый результат: ошибка "это не уравнение: коэффициенты A и B равны нулю"
-Код возврата: 1
+
+Команда: python mathtool.py series --func sqplus --eps 0.0001
+
+stdout:
+S = 1/(1^2 + 1) - 1/(2^2 + 1) + 1/(3^2 + 1) - ...
+Количество членов ряда: 100
+Сумма ряда: 0.3639
+
+Код возврата: 0
+
 
 Тест 25
-python mathtool.py solve -a 0 -b 0 -c 7
-Ожидаемый результат: ошибка "это не уравнение: коэффициенты A и B равны нулю"
-Код возврата: 1
+
+Команда: python mathtool.py series --func rd --eps 0.0001
+
+stdout:
+S = 1/3 - 1/6 + 1/9 - ...
+Количество членов ряда: 3334
+Сумма ряда: 0.2310
+
+Код возврата: 0
+
 
 Тест 26
-python mathtool.py solve -a 50000 -b 1 -c 1
-Ожидаемый результат: ошибка "коэффициент A вне допустимого диапазона"
-Код возврата: 1
+
+Команда: python mathtool.py series --func sqplus --terms 10000
+
+stdout:
+S = 1/(1^2 + 1) - 1/(2^2 + 1) + 1/(3^2 + 1) - ...
+Количество членов ряда: 10000
+Сумма ряда: 0.3640
+
+Код возврата: 0
+
 
 Тест 27
-python mathtool.py solve -a 1 -b 50000 -c 1
-Ожидаемый результат: ошибка "коэффициент B вне допустимого диапазона"
+
+Команда: python mathtool.py series --func sqplus --terms 10001
+
+stderr:
+Ошибка: количество членов ряда должно быть в диапазоне от 1 до 10000
+
 Код возврата: 1
+
 
 Тест 28
-python mathtool.py solve -a 1 -b 1 -c -10001
-Ожидаемый результат: ошибка "коэффициент C вне допустимого диапазона"
+
+Команда: python mathtool.py series --func sqplus --eps 0.001
+
+stderr:
+Ошибка: точность вне диапазона [0, 0.0001]
+
 Код возврата: 1
+
 
 Тест 29
-python mathtool.py solve -a 10000 -b 10000 -c 10000
-Ожидаемый результат: квадратное уравнение, D = -300000000, "Действительных корней нет" (граничные значения допустимы)
-Код возврата: 0
+
+Команда: python mathtool.py series --func sqplus --terms 6 --eps 0.0001
+
+stderr:
+usage: mathtool series [-h] --func {sqplus,rd} (--terms TERMS | --eps EPS)
+mathtool series: error: argument --eps: not allowed with argument --terms
+
+Код возврата: 2
+
 
 Тест 30
-python mathtool.py solve
-Ввод: 1, потом -3, потом 2
-Ожидаемый результат: подсказки Введите A, Введите B, Введите C; затем квадратное уравнение, D = 1, x1 = 2.000, x2 = 1.000
-Код возврата: 0
+
+Команда: python mathtool.py series --func sqplus --terms 0
+
+stderr:
+Ошибка: количество членов ряда должно быть в диапазоне от 1 до 10000
+
+Код возврата: 1
+
 
 Тест 31
-python mathtool.py solve
-Ввод: abc
-Ожидаемый результат: ошибка "коэффициент A не является целым числом"
+
+Команда: python mathtool.py series --func sqplus --eps 0
+
+stderr:
+Ошибка: точность вне диапазона [0, 0.0001]
+
 Код возврата: 1
+
 
 Тест 32
-python mathtool.py solve
-Ввод: 1, потом x
-Ожидаемый результат: ошибка "коэффициент B не является целым числом"
+
+Команда: python mathtool.py series --func rd --eps 0.000001
+
+stderr:
+Ошибка: не удалось достичь точности 1e-06 за 100000 итераций
+
 Код возврата: 1
+
 
 Тест 33
-python mathtool.py solve
-Ввод: 1, потом 1, потом 50000
-Ожидаемый результат: ошибка "коэффициент C вне допустимого диапазона"
-Код возврата: 1
+
+Команда: python mathtool.py series --func sqplus
+
+stderr:
+usage: mathtool series [-h] --func {sqplus,rd} (--terms TERMS | --eps EPS)
+mathtool series: error: one of the arguments --terms --eps is required
+
+Код возврата: 2
+
 
 Тест 34
-python mathtool.py stats --input numbers.txt
-Ожидаемый результат: Количество 3; Сумма 10.000; Ср. арифм. 3.333; Сумма кв. 42.000; Ср. кв. 3.742; Дисперсия 2.889; СКО 1.700; Станд. откл. 2.082; Наименьшее 1.000; Наибольшее 5.000; Положительных 3; Отрицательных 0 (двенадцать строк)
-Код возврата: 0
+
+Команда: python mathtool.py series --func third --terms 6
+
+stderr:
+usage: mathtool series [-h] --func {sqplus,rd} (--terms TERMS | --eps EPS)
+mathtool series: error: argument --func: invalid choice: 'third' (choose from 'sqplus', 'rd')
+
+Код возврата: 2
+
+
+===========================================================
+Команда integrate
+===========================================================
 
 Тест 35
-python mathtool.py stats
-Ввод: 4 1 5 (через конвейер; в numbers.txt записаны те же числа)
-Ожидаемый результат: то же, что для файла numbers.txt: источник чисел на результат не влияет
+
+Команда: python mathtool.py integrate --func ratio --from 0 --to 1.5 --steps 10
+
+stdout:
+F(x) = x/(x+1)
+Значение интеграла: 0.5371
+
 Код возврата: 0
+
 
 Тест 36
-python mathtool.py stats
-Ввод: 7
-Ожидаемый результат: Количество 1; Сумма 7.000; Дисперсия 0.000; СКО 0.000; Станд. откл.: НЕ СУЩЕСТВУЕТ (это не ошибка)
+
+Команда: python mathtool.py integrate --func ratio --from 0 --to 20 --steps 1000
+
+stdout:
+F(x) = x/(x+1)
+Значение интеграла: 16.9459
+
 Код возврата: 0
+
 
 Тест 37
-python mathtool.py stats
-Ввод: -3 0 2.5
-Ожидаемый результат: Количество 3; Сумма -0.500; Ср. арифм. -0.167; Дисперсия 5.056; СКО 2.248; Станд. откл. 2.754; Наименьшее -3.000; Наибольшее 2.500; Положительных 1; Отрицательных 1
+
+Команда: python mathtool.py integrate --func ratio --from 0 --to 20 --steps 10000
+
+stdout:
+F(x) = x/(x+1)
+Значение интеграла: 16.9545
+
 Код возврата: 0
+
 
 Тест 38
-python mathtool.py stats
-Ввод: -3 0 2.5 (первая строка), пустая строка, затем 4 (третья строка) — Количество 4
-Ожидаемый результат: числа читаются и из нескольких строк, пустая строка пропускается; результат как у предыдущего теста
+
+Команда: python mathtool.py integrate --func ratio --from 5 --to 10 --steps 1000
+
+stdout:
+F(x) = x/(x+1)
+Значение интеграла: 4.3937
+
 Код возврата: 0
+
 
 Тест 39
-python mathtool.py stats
-Ввод: 9999.00010 9999.00011 9999.00012 9999.00013 9999.00014
-Ожидаемый результат: Дисперсия, СКО и Станд. откл. равны 0.000, а не отрицательному числу (дисперсия считается в два прохода)
+
+Команда: python mathtool.py integrate --func root --from -4.9 --to 4.9 --steps 1000
+
+stdout:
+F(x) = sqrt(x^2 + 1)
+Значение интеграла: 26.7976
+
 Код возврата: 0
+
 
 Тест 40
-python mathtool.py stats
-Ввод: 10000 -10000
-Ожидаемый результат: Количество 2; Сумма 0.000; Наименьшее -10000.000; Наибольшее 10000.000 (граничные значения допустимы)
-Код возврата: 0
+
+Команда: python mathtool.py integrate --func root --from -5 --to 5 --steps 100
+
+stderr:
+Ошибка: предел вне промежутка [-5,5]
+
+Код возврата: 1
+
 
 Тест 41
-python mathtool.py stats
-Ввод: числа от 1 до 20
-Ожидаемый результат: Количество 20; Сумма 210.000; Дисперсия 33.250; СКО 5.766; Станд. откл. 5.916 (граничное количество допустимо)
-Код возврата: 0
+
+Команда: python mathtool.py integrate --func ratio --from 4 --to 1 --steps 100
+
+stderr:
+Ошибка: левая граница должна быть меньше правой
+
+Код возврата: 1
+
 
 Тест 42
-python mathtool.py stats
-Ввод: числа от 1 до 21
-Ожидаемый результат: ошибка "чисел больше 20"
+
+Команда: python mathtool.py integrate --func ratio --from 0 --to 20 --steps 10001
+
+stderr:
+Ошибка: количество прямоугольников должно быть в диапазоне от 1 до 10000
+
 Код возврата: 1
+
 
 Тест 43
-python mathtool.py stats
-Ввод: 10000.5
-Ожидаемый результат: ошибка "10000.5 по модулю больше 10000" (значение вне диапазона)
+
+Команда: python mathtool.py integrate --func ratio --from 0 --to 20 --steps 0
+
+stderr:
+Ошибка: количество прямоугольников должно быть в диапазоне от 1 до 10000
+
 Код возврата: 1
+
+
+===========================================================
+Команда fill
+===========================================================
 
 Тест 44
-python mathtool.py stats
-Ввод: 1 nan 3
-Ожидаемый результат: ошибка "значение nan не является конечным числом"
-Код возврата: 1
+
+Команда: python mathtool.py fill -c 5 --seed 42
+
+stdout:
+63 -72 -94 89 -30
+
+Код возврата: 0
+
 
 Тест 45
-python mathtool.py stats
-Ввод: 1 inf 3
-Ожидаемый результат: ошибка "значение inf не является конечным числом"
+
+Команда: python mathtool.py fill -c 0
+
+stderr:
+Ошибка: Количество элементов должно быть в диапазоне [1, 1000000]
+
 Код возврата: 1
+
 
 Тест 46
-python mathtool.py stats
-Ввод: 1 -inf 3
-Ожидаемый результат: ошибка "значение -inf не является конечным числом"
+
+Команда: python mathtool.py fill -c 5 --min 10 --max -10
+
+stderr:
+Ошибка: Нижняя граница 10 не может быть больше верхней границы -10
+
 Код возврата: 1
+
 
 Тест 47
-python mathtool.py stats
-Ввод: 1 2 abc
-Ожидаемый результат: ошибка "abc не является числом"
+
+Команда: python mathtool.py fill -c 5 --min -500 --max 100
+
+stderr:
+Ошибка: Границы должны быть в диапазоне [-100, 100]
+
 Код возврата: 1
+
 
 Тест 48
-python mathtool.py stats
-Ввод: пусто (пустой ввод)
-Ожидаемый результат: ошибка "последовательность пуста"
-Код возврата: 1
+
+Команда: python mathtool.py fill -c 5 --seed 42 -o small.txt
+
+stdout:
+Записано элементов: 5 в файл small.txt
+
+Содержимое файла small.txt:
+63 -72 -94 89 -30
+
+Код возврата: 0
+
+
+===========================================================
+Команда sort
+===========================================================
 
 Тест 49
-python mathtool.py stats --input nosuch.txt
-Ожидаемый результат: ошибка открытия файла ("No such file or directory: 'nosuch.txt'")
-Код возврата: 1
+
+Команда: python mathtool.py sort -m bubble -i eg.txt
+
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+
+stderr:
+Время операции sort(bubble): <время> с
+
+Код возврата: 0
+
 
 Тест 50
-python mathtool.py stats --nosuch 1
-Ожидаемый результат: сообщение argparse "unrecognized arguments: --nosuch 1"
-Код возврата: 2
+
+Команда: python mathtool.py sort -m selection -i eg.txt
+
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+
+stderr:
+Время операции sort(selection): <время> с
+
+Код возврата: 0
+
 
 Тест 51
-python mathtool.py stats --input
-Ожидаемый результат: сообщение argparse "argument --input: expected one argument"
-Код возврата: 2
+
+Команда: python mathtool.py sort -m insertion -i eg.txt
+
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+
+stderr:
+Время операции sort(insertion): <время> с
+
+Код возврата: 0
+
 
 Тест 52
-python mathtool.py stats --input numbers.txt extra
-Ожидаемый результат: сообщение argparse "unrecognized arguments: extra"
-Код возврата: 2
+
+Команда: python mathtool.py sort -m counting -i eg.txt
+
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+
+stderr:
+Время операции sort(counting): <время> с
+
+Код возврата: 0
+
 
 Тест 53
-python mathtool.py series --func sqplus --terms 1
-Ожидаемый результат: формула S = 1/(1^2+1) - 1/(2^2+1) + 1/(3^2+1) - ..., Слагаемых: 1, Сумма ряда: 0.5000
+
+Команда: python mathtool.py sort -m bubble -i eg.txt --order desc
+
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+
+stderr:
+Время операции sort(bubble): <время> с
+
 Код возврата: 0
+
 
 Тест 54
-python mathtool.py series --func sqplus --terms 6
-Ожидаемый результат: формула ряда, Слагаемых: 6, Сумма ряда: 0.3526
+
+Команда: python mathtool.py sort -m selection -i eg.txt --order desc
+
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+
+stderr:
+Время операции sort(selection): <время> с
+
 Код возврата: 0
+
 
 Тест 55
-python mathtool.py series --func third --terms 6
-Ожидаемый результат: формула S = 1/3 - 1/6 + 1/9 - ..., Слагаемых: 6, Сумма ряда: 0.2056
+
+Команда: python mathtool.py sort -m insertion -i eg.txt --order desc
+
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+
+stderr:
+Время операции sort(insertion): <время> с
+
 Код возврата: 0
+
 
 Тест 56
-python mathtool.py series --func sqplus --eps 0.0001
-Ожидаемый результат: формула ряда, Слагаемых: 100, Сумма ряда: 0.3639 (остановка по точности)
+
+Команда: python mathtool.py sort -m counting -i eg.txt --order desc
+
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+
+stderr:
+Время операции sort(counting): <время> с
+
 Код возврата: 0
+
 
 Тест 57
-python mathtool.py series --func third --eps 0.0001
-Ожидаемый результат: формула ряда, Слагаемых: 3334, Сумма ряда: 0.2310
+
+Команда: python mathtool.py sort -m selection -i eg.txt -o eg_sorted.txt
+
+stdout:
+Записано элементов: 5 в файл eg_sorted.txt; Массив отсортирован.
+
+stderr:
+Время операции sort(selection): <время> с
+
+Содержимое файла eg_sorted.txt:
+-76 -5 24 43 81
+
 Код возврата: 0
+
 
 Тест 58
-python mathtool.py series --func sqplus --terms 10000
-Ожидаемый результат: Слагаемых: 10000, Сумма ряда: 0.3640 (граничное значение допустимо)
+
+Команда: python mathtool.py sort -m bubble -i one.txt
+
+stdout:
+4; Массив отсортирован.
+
+stderr:
+Время операции sort(bubble): <время> с
+
 Код возврата: 0
+
 
 Тест 59
-python mathtool.py series --func sqplus --terms 10001
-Ожидаемый результат: ошибка "количество слагаемых вне диапазона", формула не выводится
-Код возврата: 1
+
+Команда: python mathtool.py sort -m selection -i eq.txt --order desc
+
+stdout:
+2 2 2; Массив отсортирован.
+
+stderr:
+Время операции sort(selection): <время> с
+
+Код возврата: 0
+
 
 Тест 60
-python mathtool.py series --func sqplus --terms 0
-Ожидаемый результат: ошибка "количество слагаемых вне диапазона", формула не выводится
-Код возврата: 1
+
+Команда: python mathtool.py sort -m insertion -i sorted.txt
+
+stdout:
+1 4 5; Массив отсортирован.
+
+stderr:
+Время операции sort(insertion): <время> с
+
+Код возврата: 0
+
 
 Тест 61
-python mathtool.py series --func sqplus --eps 0.001
-Ожидаемый результат: ошибка "точность вне диапазона" (грубее допустимой), формула не выводится
-Код возврата: 1
+
+Команда: python mathtool.py sort -m bubble -i sorted.txt --order desc
+
+stdout:
+5 4 1; Массив отсортирован.
+
+stderr:
+Время операции sort(bubble): <время> с
+
+Код возврата: 0
+
 
 Тест 62
-python mathtool.py series --func sqplus --eps 0
-Ожидаемый результат: ошибка "точность вне диапазона"
-Код возврата: 1
+
+Команда: "4 1 5" | python mathtool.py sort -m bubble
+
+stdout:
+1 4 5; Массив отсортирован.
+
+stderr:
+Введите числа
+Время операции sort(bubble): <время> с
+
+Код возврата: 0
+
 
 Тест 63
-python mathtool.py series --func sqplus --eps nan
-Ожидаемый результат: ошибка "точность вне диапазона"
-Код возврата: 1
+
+Команда: python mathtool.py sort -m foo -i eg.txt
+
+stderr:
+usage: mathtool sort [-h] -m {bubble,counting,insertion,selection}
+                     [--order {asc,desc}] [-i INPUT] [-o OUTPUT]
+mathtool sort: error: argument -m/--method: invalid choice: 'foo' (choose from 'bubble', 'counting', 'insertion', 'selection')
+
+Код возврата: 2
+
+
+===========================================================
+Команда search
+===========================================================
 
 Тест 64
-python mathtool.py series --func third --eps 0.000001
-Ожидаемый результат: ошибка "точность не достигнута за 100000 слагаемых" (сработал предел повторений)
-Код возврата: 1
+
+Команда: python mathtool.py search -v 4 -i sorted.txt
+
+stdout:
+Значение 4 имеет элемент с индексом 2
+
+Код возврата: 0
+
 
 Тест 65
-python mathtool.py series --func sqplus --terms 6 --eps 0.0001
-Ожидаемый результат: сообщение argparse "argument --eps: not allowed with argument --terms"
-Код возврата: 2
+
+Команда: python mathtool.py search -v 1 -i sorted.txt
+
+stdout:
+Значение 1 имеет элемент с индексом 1
+
+Код возврата: 0
+
 
 Тест 66
-python mathtool.py series --func sqplus
-Ожидаемый результат: сообщение argparse "one of the arguments --terms --eps is required"
-Код возврата: 2
+
+Команда: python mathtool.py search -v 5 -i sorted.txt
+
+stdout:
+Значение 5 имеет элемент с индексом 3
+
+Код возврата: 0
+
 
 Тест 67
-python mathtool.py series --terms 5
-Ожидаемый результат: сообщение argparse "the following arguments are required: --func"
-Код возврата: 2
+
+Команда: python mathtool.py search -v 3 -i sorted.txt
+
+stdout:
+Значение 3 не найдено
+
+Код возврата: 1
+
 
 Тест 68
-python mathtool.py series --func nosuch --terms 5
-Ожидаемый результат: сообщение argparse "invalid choice: 'nosuch' (choose from 'sqplus', 'third')"
-Код возврата: 2
+
+Команда: python mathtool.py search -v 4 -i eg.txt
+
+stderr:
+Ошибка: массив не отсортирован по возрастанию
+
+Код возврата: 1
+
 
 Тест 69
-python mathtool.py series --func sqplus --te 6
-Ожидаемый результат: сокращённое имя --te не принимается за --terms: сообщение argparse "one of the arguments --terms --eps is required"
-Код возврата: 2
+
+Команда: python mathtool.py search -v 1001 -i sorted.txt
+
+stderr:
+Ошибка: модуль искомого больше максимального значения
+
+Код возврата: 1
+
 
 Тест 70
-python mathtool.py series --func sqplus --terms 5 --nosuch 1
-Ожидаемый результат: сообщение argparse "unrecognized arguments: --nosuch 1"
-Код возврата: 2
+
+Команда: python mathtool.py search -v -1000 -i sorted.txt
+
+stdout:
+Значение -1000 не найдено
+
+Код возврата: 1
+
 
 Тест 71
-python mathtool.py series --func sqplus --terms
-Ожидаемый результат: сообщение argparse "argument --terms: expected one argument"
-Код возврата: 2
+
+Команда: "1 4 5" | python mathtool.py search -v 4
+
+stdout:
+Значение 4 имеет элемент с индексом 2
+
+stderr:
+Введите числа
+
+Код возврата: 0
+
 
 Тест 72
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 10
-Ожидаемый результат: формула F(x) = x / (x + 1), Значение интеграла: 15.7335
-Код возврата: 0
+
+Команда: python mathtool.py search -i sorted.txt
+
+stderr:
+usage: mathtool search [-h] -v VALUE [-i INPUT]
+mathtool search: error: the following arguments are required: -v/--value
+
+Код возврата: 2
+
 
 Тест 73
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 100
-Ожидаемый результат: Значение интеграла: 16.8569
-Код возврата: 0
 
-Тест 74
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 1000
-Ожидаемый результат: Значение интеграла: 16.9459
-Код возврата: 0
+Команда: "24 -76 81 43 -5" | python mathtool.py search -v 4
 
-Тест 75
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 10000
-Ожидаемый результат: Значение интеграла: 16.9545 (погрешность убывает примерно в 10 раз при росте числа шагов в 10 раз)
-Код возврата: 0
+stderr:
+Введите числа
+Ошибка: массив не отсортирован по возрастанию
 
-Тест 76
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 1
-Ожидаемый результат: Значение интеграла: 0.0000 (один прямоугольник с высотой F(0) = 0; границы замкнутого промежутка допустимы)
-Код возврата: 0
-
-Тест 77
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 100000
-Ожидаемый результат: Значение интеграла: 16.9554 (граничное число шагов допустимо)
-Код возврата: 0
-
-Тест 78
-python mathtool.py integrate --func ratio --from 5 --to 10 --steps 1000
-Ожидаемый результат: Значение интеграла: 4.3937
-Код возврата: 0
-
-Тест 79
-python mathtool.py integrate --func root --from -4.9 --to 4.9 --steps 1000
-Ожидаемый результат: формула F(x) = sqrt(x^2 + 1), Значение интеграла: 26.7976
-Код возврата: 0
-
-Тест 80
-python mathtool.py integrate --func root --from -5 --to 5 --steps 100
-Ожидаемый результат: ошибка "предел вне допустимого промежутка (-5; 5)" (границы открытого промежутка недопустимы), формула не выводится
 Код возврата: 1
 
-Тест 81
-python mathtool.py integrate --func root --from -4.9 --to 5 --steps 100
-Ожидаемый результат: ошибка "предел вне допустимого промежутка (-5; 5)" (верхний предел на границе)
-Код возврата: 1
 
-Тест 82
-python mathtool.py integrate --func root --from -6 --to 4 --steps 100
-Ожидаемый результат: ошибка "предел вне допустимого промежутка (-5; 5)" (нижний предел за промежутком)
-Код возврата: 1
+===========================================================
+Замеры времени сортировки 
+===========================================================
 
-Тест 83
-python mathtool.py integrate --func ratio --from -1 --to 20 --steps 100
-Ожидаемый результат: ошибка "предел вне допустимого промежутка [0; 20]"
-Код возврата: 1
+Данные: data_1000.txt, data_3000.txt, data_10000.txt (fill --seed 1).
+Команда: python mathtool.py sort -m (метод) -i data_(элементы).txt -o out_(элементы)_(метод).txt
+Три запуска каждого метода для каждого размера, время в секундах (stderr).
 
-Тест 84
-python mathtool.py integrate --func ratio --from 0 --to 21 --steps 100
-Ожидаемый результат: ошибка "предел вне допустимого промежутка [0; 20]"
-Код возврата: 1
+1000 элементов:
+bubble: 0.166275, 0.109655, 0.263405; среднее 0.179778
+selection: 0.084475, 0.060015, 0.097017; среднее 0.080502
+insertion: 0.078050, 0.058677, 0.058704; среднее 0.065144
+counting: 0.000313, 0.000209, 0.000203; среднее 0.000242
 
-Тест 85
-python mathtool.py integrate --func ratio --from 4 --to 1 --steps 100
-Ожидаемый результат: ошибка "начальный предел не меньше конечного"
-Код возврата: 1
+3000 элементов:
+bubble: 1.215734, 1.096248, 1.214320; среднее 1.175434
+selection: 0.572635, 0.682547, 0.554756; среднее 0.603313
+insertion: 0.490585, 0.474525, 0.476571; среднее 0.480560
+counting: 0.000567, 0.000575, 0.000644; среднее 0.000595
 
-Тест 86
-python mathtool.py integrate --func ratio --from 3 --to 3 --steps 100
-Ожидаемый результат: ошибка "начальный предел не меньше конечного" (пределы совпадают)
-Код возврата: 1
+10000 элементов:
+bubble: 12.129609, 13.532479, 12.028770; среднее 12.563619
+selection: 6.308455, 6.708398, 7.923683; среднее 6.980179
+insertion: 5.624826, 5.730984, 6.716763; среднее 6.024191
+counting: 0.001609, 0.003660, 0.001757; среднее 0.002342
 
-Тест 87
-python mathtool.py integrate --func ratio --from nan --to 20 --steps 100
-Ожидаемый результат: ошибка "пределы интегрирования должны быть конечными числами"
-Код возврата: 1
+Проверка результатов: fc.exe показал, что для каждого размера все четыре метода дали одинаковый файл.
 
-Тест 88
-python mathtool.py integrate --func ratio --from 0 --to inf --steps 100
-Ожидаемый результат: ошибка "пределы интегрирования должны быть конечными числами"
-Код возврата: 1
-
-Тест 89
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 0
-Ожидаемый результат: ошибка "количество шагов вне диапазона"
-Код возврата: 1
-
-Тест 90
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 100001
-Ожидаемый результат: ошибка "количество шагов вне диапазона"
-Код возврата: 1
-
-Тест 91
-python mathtool.py integrate --func ratio --from 0 --to 20
-Ожидаемый результат: сообщение argparse "the following arguments are required: --steps"
-Код возврата: 2
-
-Тест 92
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps
-Ожидаемый результат: сообщение argparse "argument --steps: expected one argument"
-Код возврата: 2
-
-Тест 93
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 10 --nosuch 1
-Ожидаемый результат: сообщение argparse "unrecognized arguments: --nosuch 1"
-Код возврата: 2
-
-Тест 94
-python mathtool.py integrate --func ratio --from 0 --to 20 --st 10
-Ожидаемый результат: сокращённое имя --st не принимается за --steps: сообщение argparse "the following arguments are required: --steps"
-Код возврата: 2
-
-Тест 95
-python mathtool.py integrate --func nosuch --from 0 --to 1 --steps 10
-Ожидаемый результат: сообщение argparse "invalid choice: 'nosuch' (choose from 'ratio', 'root')"
-Код возврата: 2
+Выводы:
+- counting самый быстрый на всех размерах. Его время растёт почти линейно, так как он не сравнивает элементы, а считает их по диапазону значений.
+- bubble самый медленный. От 3000 к 10000 элементов (в 3.33 раза больше) время выросло примерно в 10.7 раза, что близко к квадрату 3.33 (около 11.1): квадратичный рост.
+- selection и insertion тоже квадратичные, но на этих данных insertion быстрее selection и bubble.

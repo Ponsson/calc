@@ -153,8 +153,8 @@ def write_array(path, values):
         file.write("".join(str(x) for x in values)+ '\n')
 
 def handle_fill(args):
-    arrays.valid_fill(args.count, args.low, args.high)
-    array = arrays.fill(args.count, args.low, args.high, args.seed)
+    arrays.valid_fill(args.count, args.min, args.max)
+    array = arrays.fill(args.count, args.min, args.max, args.seed)
     if args.output:
         write_array(args.output, array)
         print(f'Записано элементов: {len(array)} в файл {args.output}')
