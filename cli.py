@@ -43,4 +43,19 @@ def build_parser():
     search_parser = subparsers.add_parser('search', help='бинарный поиск', allow_abbrev=False)
     search_parser.add_argument('-v', '--value', type=int, help='искомое значение')
     search_parser.add_argument('-i', '--input', help='файл с отсортированными числами')
+
+    quick_parser = subparsers.add_parser('quick', help='быстрая сортировка Хоара', allow_abbrev=False)
+    quick_parser.add_argument('--order', default='asc', choices=['asc', 'desc'], help='прямой или обратный порядок')
+    quick_parser.add_argument('-i', '--input', help='файл с числами для сортировки')
+    quick_parser.add_argument('-o', '--output', help='файл для отсортированного массива')
+
+    merge_parser = subparsers.add_parser('merge', help='сортировка слиянием', allow_abbrev=False)
+    merge_parser.add_argument('--order', default='asc', choices=['asc', 'desc'], help='прямой или обратный порядок')
+    merge_parser.add_argument('-i', '--input', help='файл с числами для сортировки')
+    merge_parser.add_argument('-o', '--output', help='файл для отсортированного массива')
+
+    heap_parser = subparsers.add_parser('heap', help='пирамидальная сортировка', allow_abbrev=False)
+    heap_parser.add_argument('--order', default='asc', choices=['asc', 'desc'], help='прямой или обратный порядок')
+    heap_parser.add_argument('-i', '--input', help='файл с числами для сортировки')
+    heap_parser.add_argument('-o', '--output', help='файл для отсортированного массива')
     return parser

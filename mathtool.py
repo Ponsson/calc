@@ -162,19 +162,6 @@ def handle_fill(args):
         print(" ".join(str(x) for x in array))
     return 0
 
-def handle_sort(args):
-    array = read_array(args.input)
-    method = sorting.METHODS[args.method]
-    measure(f'sort({args.method})', method, [array, args.order == 'desc'])
-    method(array, args.order == 'desc')
-    if args.output:
-        write_array(args.output, array)
-        part = f'Записано элементов: {len(array)} в файл {args.output}'
-    else:
-        part = ' '.join(str(x) for x in array)
-    print(part + '; Массив отсортирован.')
-    return 0
-
 def handle_search(args):
     if abs(args.value) > arrays.MAX_SEARCH:
         raise ValueError('модуль искомого больше максимального значения')
@@ -187,6 +174,30 @@ def handle_search(args):
         return 1
     print(f'Значение {args.value} имеет элемент с индексом {index + 1}')
     return 0
+
+def run_sort(method_name, args):
+    array = read_array(args.input)
+    method = sorting.METHODS[method_name]
+    measure(f'sort({method_name})', method, [array, args.order == 'desc'])
+    if args.output:
+        write_array(args.output, array)
+        part = f'Записано элементов: {len(array)} в файл {args.output}'
+    else:
+        part = ' '.join(str(x) for x in array)
+    print(part + '; Массив отсортирован.')
+    return 0
+
+def handle_sort(args):
+    return run_sort(args.method, args)
+
+def handle_quick(args):
+    return run_sort('quick', args)
+
+def handle_merge(args):
+    return run_sort('merge', args)
+
+def handle_heap(args):
+    return run_sort('heap', args)
 
 def measure(name, oper, parameters):
     begin = time.perf_counter()
@@ -216,6 +227,12 @@ def main(argv):
             return handle_sort(args)
         elif args.command == 'search':  
             return handle_search(args)
+        elif args.command == 'quick':  
+            return handle_quick(args)
+        elif args.command == 'merge':  
+            return handle_merge(args)
+        elif args.command == 'heap':  
+            return handle_heap(args)
     except (ValueError, OSError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1
