@@ -19,3 +19,21 @@ def valid_fill(count, low, high):
         raise ValueError(f"Нижняя граница {low} не может быть больше верхней границы {high}")
     if low < MIN_VALUE or high > MAX_VALUE:
         raise ValueError(f"Границы должны быть в диапазоне [{MIN_VALUE}, {MAX_VALUE}]")
+
+def is_ascending(values):
+    for i in range(0, len(values) - 1):
+        if values[i]> values[i+1]:
+            return False
+    return True
+
+def binary_search(values, target):
+    left, right = 0, len(values) - 1
+    while left <= right:
+        middle = (left + right) // 2
+        if values[middle] == target:
+            return middle
+        elif values[middle] < target:
+            left = middle + 1
+        else:
+            right = middle - 1
+    return None
