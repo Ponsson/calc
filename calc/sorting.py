@@ -7,7 +7,7 @@ def out_of_order(a, b, descending):
     else:
         return a > b
 
-def bubble(values, descending):
+def bubble(values, descending=False):
     n = len(values)
     for i in range(0, n - 1):
         swapped = False

@@ -1,4 +1,5 @@
 import random
+from typing import List, Optional
 MIN_VALUE = -100
 MAX_VALUE = 100
 MAX_COUNT = 1_000_000
@@ -37,3 +38,10 @@ def binary_search(values, target):
         else:
             right = middle - 1
     return None
+
+def shuffle(values: List[int], seed: Optional[int] = None) -> None:
+    rng = random.Random(seed)
+    n = len(values)
+    for i in range(n - 1, 0, -1):
+        j = rng.randint(0, i)
+        values[i], values[j] = values[j], values[i]
