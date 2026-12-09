@@ -58,4 +58,14 @@ def build_parser():
     heap_parser.add_argument('--order', default='asc', choices=['asc', 'desc'], help='прямой или обратный порядок')
     heap_parser.add_argument('-i', '--input', help='файл с числами для сортировки')
     heap_parser.add_argument('-o', '--output', help='файл для отсортированного массива')
+
+    select_parser = subparsers.add_parser('select', help='Поиск k-й порядковой статистики', allow_abbrev=False)
+    select_parser.add_argument('-k', '--rank', type=int, required=True, help='Номер статистики')
+    select_parser.add_argument('-i', '--input', help='Файл с массивом')
+    select_parser.add_argument('--seed', type=int, help='Seed')
+
+    shuffle_parser = subparsers.add_parser('shuffle', help='Перемешивание массива', allow_abbrev=False)
+    shuffle_parser.add_argument('-i', '--input', help='Файл с массивом', required=True)
+    shuffle_parser.add_argument('--seed', type=int, help='Seed')
+    shuffle_parser.add_argument('-o', '--output', help='Файл для записи')
     return parser

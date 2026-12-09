@@ -1,11 +1,12 @@
 import sys
+import time
 from calc import equation
 from calc import stats
 from calc import series
-import time
 from calc import integrate
 from calc import arrays
 from calc import sorting
+from calc import selection
 from cli import build_parser
 
 def handle_solve(args):
@@ -206,6 +207,23 @@ def measure(name, oper, parameters):
     print(f'Время операции {name}: {elapsed:.6f} с', file=sys.stderr)
     return result    
 
+def handle_select(args):
+    array = read_array(args.input)
+    result = measure('select', selection.statistic, [array, args.rank, args.seed])
+    print(f'Значение порядковой статистики: {result}')
+    return 0
+
+def handle_shuffle(args):
+    array = read_array(args.input)
+    measure('shuffle', arrays.shuffle, [array, args.seed])
+    if args.output:
+        write_array(args.output, array)
+        part = f'Записано элементов {len(array)} в файл {args.output}'
+    else:
+        part = ' '.join(str(x) for x in array)
+    print(part + '; Массив перемешан')
+    return 0
+
 def main(argv):
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -233,6 +251,10 @@ def main(argv):
             return handle_merge(args)
         elif args.command == 'heap':  
             return handle_heap(args)
+        elif args.command == 'select':
+            return handle_select(args)
+        elif args.command == 'shuffle':
+            return handle_shuffle(args)
     except (ValueError, OSError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1
